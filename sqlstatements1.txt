@@ -1,0 +1,295 @@
+1.show databases;
+
+2.drop database if exists dbmj;
+
+3.show warnings;
+
+4.create database if not exists dbmj charset latin1 collate latin1_swedish_ci;
+
+5.show databases;
+
+6.select database();
+
+7.use dbmj;
+
+8.select database();
+
+
+1.select 2+5;
+
+2.select 2+5 'sum';
+
+3.select 2+5 sum;
+
+4.select 2+5 'add two numbers';
+
+5.select 2+5 add two numbers;
+
+6.select 2+5 as sum;
+
+7.select 2+5 as addition;
+
+8.select 2+5 as product;
+
+9.select 2*6 as multiply;
+
+10.select 2*6 as multiplication;
+
+11.select 10/3 'example for divide';
+
+
+
+1.select 2+5, /*author:cmR2spR*/ 3*9;
+
+2.select 2+5, 3*9;-- author:cmR2spR 
+
+
+
+1.select now();
+
+2.select now() + 0;
+
+3.select now() + 3;
+
+
+
+1.select 'fox';
+
+2.select length ('fox');
+
+3.select '   fox  ';
+
+4.select length('   fox  ');
+
+5.select trim('   fox  ');
+
+6.select length(trim('   fox  '));
+
+
+
+1.set @x='    sun   day  ';
+
+2.select @x, length(@x);
+
+3.set @y=ltrim(@x);
+
+4.select @y,length(@y);
+
+5.select @z=rtrim(@x);
+
+6.select @z,length(@z);
+
+7.set @i=trim(@x);
+
+8.select @i,length(@i);
+
+
+
+1.select 10/3;
+
+2.select cast(10/3 as int);
+
+3.select convert(10/3, int);
+
+4.select cast(10/3 as decimal(5,2));
+
+5.select convert(10/3,decimal(5,2));
+
+
+
+1.select 10/3;
+
+2.select format(10/3,0);
+
+3.select format(10/3,2);
+
+4.select format(10/10,2);
+
+5.select 9/5;
+
+6.select format(9/5,0);
+
+7.select format(9/5,1);
+
+8.select format(9/5,2);
+
+9.select format(9/5,'00.00');
+
+10.select format(9/5,'99.99');
+
+11.select format(9/5,'00.00');
+
+12.show warnings;
+
+13.select format(9/5,'99.99');
+
+14.show warnings;
+
+15.select format(9/5,'99.99',2);
+
+16.show warnings;
+
+17.select format(9/5,'##.##');
+
+18.show warnings;
+
+19.select format(9/5,'##.##',2);
+
+20.show warnings;
+
+
+
+1.select @i;
+
+2.select @j;
+
+3.select 5 into @i;
+
+4.set @j=9;
+
+5.select @i;
+
+6.select @j;
+
+7.select @i, @j;
+
+8.select @i+@j;
+
+9.set @k=@i*@j;
+
+10.select @k;
+
+11.select @j/@i into @x;
+
+12.select @x;
+
+
+
+1.set @cwd='FoxBox';
+
+2.set @pd='Sunday is a first day of week';
+
+3.set @ae=aes_encrypt(@pd,@cwd);
+
+4.set @dd=@dd=des_decrypt(@de,@cwd);
+
+5.select @pd,@de,@dd;
+
+
+
+1.set @cwd='BoxFox';
+
+2.set @pd='Monday is a second day of week';
+
+3.set @de=des_encrypt(@pd,@cwd);
+
+4.set @dd=des_decrypt(@de,@cwd);
+
+5.select @pd,@de,@dd;
+
+
+
+1.set @cwd='FoxBox';
+
+2.set @pd='Tuesday is a third day of week';
+
+3.set @ec=encode(@pd,@cwd);
+
+4.set @dc=decode(@ec,@cwd);
+
+5.select @pd, @ec, @dc;
+
+
+
+1.set @pd='Wednesday is a fourth day of week';
+
+2.set @cd=compress(@pd);
+
+3.set @ud=uncompress(@cd);
+
+4.select @pd, @pd,@cd,@ud;
+
+
+
+1.set @pd='Hot drink category is coffee';
+
+2.set @cd=compress(@pd);
+
+3.set @ed=encode(@cd,'first.password');
+
+4.set @ae=aes_encrypt(@ed,'second.password');
+
+5.set @de=des_encrypt(@ae,'third.password');
+
+6.set @dd=des_decrypt(@de,'third.password');
+
+7.set @ad=aes_decrypt(@ad,'second.password');
+
+8.set @dd=decode(@ad,'first.password');
+
+9.set @ud=uncompress(@dd);
+
+10.select @pd, @de, @ud, @pd=@ud;
+
+
+
+
+1.show tables;
+
+2.drop table if exists tbl1;
+
+3.show warnings;
+
+4.create table if not exists tbl1 
+   
+  (
+    rno int primary key auto_increment,
+    age int
+   ) auto_increment=1001;
+
+5.desc tbl1;
+
+6.select * from tbl1;
+
+7.select count(*) from tbl1;
+
+8.insert into tbl1(age) values(5),(3),(1),(2),(4);
+
+9.select * from tbl1;
+
+10.select count(*) from tbl1;
+
+11.truncate table tbl1;
+
+12.select * from tbl1;
+
+13.select count(*) from tbl1;
+
+14.insert into tbl1(age) values(5),(3),(1),(2),(4);
+
+15.select * from tbl1;
+
+16.select count(*) from tbl1;
+
+17.truncate table tbl1;
+
+18.select * from tbl1;
+
+19.select count(*) from tbl1;
+
+20.alter table tbl1 auto_increment=1001;
+
+21.select * from tbl1;
+
+22.select count(*) from tbl1;
+
+23.insert into tbl1(age) values(5),(3),(1),(2),(4);
+
+24.select * from tbl1;
+
+25.select count(*) from tbl1;
+
+
+
+
+

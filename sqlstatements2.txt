@@ -1,0 +1,1157 @@
+1.show databases;
+
+MariaDB [(none)]> show databases;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| mysql              |
+| performance_schema |
+| sys                |
++--------------------+
+4 rows in set (0.040 sec)
+
+
+2.drop database if exists dbmj;
+
+MariaDB [(none)]> drop database if exists dbmj;
+Query OK, 0 rows affected, 1 warning (0.013 sec)
+
+
+3.show warnings;
+
+MariaDB [(none)]> show warnings;
++-------+------+----------------------------------------------------+
+| Level | Code | Message                                            |
++-------+------+----------------------------------------------------+
+| Note  | 1008 | Can't drop database 'dbmj'; database doesn't exist |
++-------+------+----------------------------------------------------+
+1 row in set (0.013 sec)
+
+
+4.create database if not exists dbmj charset latin1 collate latin1_swedish_ci;
+
+MariaDB [(none)]> create database if not exists dbmj charset latin1 collate latin1_swedish_ci;
+Query OK, 0 rows affected, 1 warning (0.001 sec)
+
+5.show databases;
+
+
+MariaDB [(none)]> show databases;
++--------------------+
+| Database           |
++--------------------+
+| dbmj               |
+| information_schema |
+| mysql              |
+| performance_schema |
+| sys                |
++--------------------+
+5 rows in set (0.002 sec)
+
+
+6.select database();
+
+MariaDB [(none)]> select database();
++------------+
+| database() |
++------------+
+| NULL       |
++------------+
+1 row in set (0.000 sec)
+
+7.use dbmj;
+
+MariaDB [(none)]> use dbmj;
+Database changed
+MariaDB [dbmj]>
+
+8.select database();
+
+MariaDB [dbmj]> select database();
++------------+
+| database() |
++------------+
+| dbmj       |
++------------+
+1 row in set (0.001 sec)
+
+--------------------------------------
+
+1.select 2+5;
+
+MariaDB [dbmj]> select 2+5;
++-----+
+| 2+5 |
++-----+
+|   7 |
++-----+
+1 row in set (0.015 sec)
+
+
+2.select 2+5 'sum';
+
+MariaDB [dbmj]> select 2+5 'sum';
++-----+
+| sum |
++-----+
+|   7 |
++-----+
+1 row in set (0.012 sec)
+
+
+3.select 2+5 sum;
+
++-----+
+| sum |
++-----+
+|   7 |
++-----+
+1 row in set (0.000 sec)
+
+
+4.select 2+5 'add two numbers';
+
+
+MariaDB [dbmj]> select 2+5 'add two numbers';
++-----------------+
+| add two numbers |
++-----------------+
+|               7 |
++-----------------+
+1 row in set (0.000 sec)
+
+
+5.select 2+5 add two numbers;
+
+MariaDB [dbmj]> select 2+5 add two numbers;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'add two numbers' at line 1
+
+6.select 2+5 as sum;
+
+MariaDB [dbmj]> select 2+5 as sum;
++-----+
+| sum |
++-----+
+|   7 |
++-----+
+1 row in set (0.001 sec)
+
+
+7.select 2+5 as addition;
+
+MariaDB [dbmj]> select 2+5 as addition;
++----------+
+| addition |
++----------+
+|        7 |
++----------+
+1 row in set (0.000 sec)
+
+
+8.select 2+5 as product;
+
+
+MariaDB [dbmj]> select 2+5 as product;
++---------+
+| product |
++---------+
+|       7 |
++---------+
+1 row in set (0.000 sec)
+
+
+9.select 2*6 as multiply;
+
+
+MariaDB [dbmj]> select 2*6 as multiply;
++----------+
+| multiply |
++----------+
+|       12 |
++----------+
+1 row in set (0.014 sec)
+
+
+10.select 2*6 as multiplication;
+
+MariaDB [dbmj]> select 2*6 as multiplication;
++----------------+
+| multiplication |
++----------------+
+|             12 |
++----------------+
+1 row in set (0.000 sec)
+
+
+11.select 10/3 'example for divide';
+
+
+MariaDB [dbmj]> select 10/3 'example for divide';
++--------------------+
+| example for divide |
++--------------------+
+|             3.3333 |
++--------------------+
+1 row in set (0.004 sec)
+
+-------------------------------------------
+
+1.select 2+5, /*author:cmR2spR*/ 3*9;
+
++-----+-----+
+| 2+5 | 3*9 |
++-----+-----+
+|   7 |  27 |
++-----+-----+
+1 row in set (0.000 sec)
+
+
+2.select 2+5, 3*9;-- author:cmR2spR 
+
++-----+-----+
+| 2+5 | 3*9 |
++-----+-----+
+|   7 |  27 |
++-----+-----+
+1 row in set (0.000 sec)
+
+-------------------------------------------
+
+1.select now();
+
+MariaDB [dbmj]> select now();
++---------------------+
+| now()               |
++---------------------+
+| 2025-07-28 09:47:44 |
++---------------------+
+1 row in set (0.002 sec)
+
+
+2.select now() + 0;
+
+MariaDB [dbmj]> select now() + 0;
++----------------+
+| now() + 0      |
++----------------+
+| 20250728094816 |
++----------------+
+1 row in set (0.013 sec)
+
+
+3.select now() + 3;
+
+MariaDB [dbmj]> select now() + 3;
++----------------+
+| now() + 3      |
++----------------+
+| 20250728094930 |
++----------------+
+1 row in set (0.001 sec)
+
+-------------------------------------------------------
+
+1.select 'fox';
+
+MariaDB [dbmj]> select 'fox';
++-----+
+| fox |
++-----+
+| fox |
++-----+
+1 row in set (0.000 sec)
+
+
+2.select length ('fox');
+
+MariaDB [dbmj]> select length ('fox');
++----------------+
+| length ('fox') |
++----------------+
+|              3 |
++----------------+
+1 row in set (0.013 sec)
+
+
+3.select '   fox  ';
+
+MariaDB [dbmj]> select '   fox  ';
++----------+
+| fox      |
++----------+
+|    fox   |
++----------+
+1 row in set (0.000 sec)
+
+
+4.select length('   fox  ');
+
+MariaDB [dbmj]> select length('   fox  ');
++--------------------+
+| length('   fox  ') |
++--------------------+
+|                  8 |
++--------------------+
+1 row in set (0.001 sec)
+
+
+5.select trim('   fox  ');
+
++------------------+
+| trim('   fox  ') |
++------------------+
+| fox              |
++------------------+
+1 row in set (0.014 sec)
+
+6.select length(trim('   fox  '));
+
+MariaDB [dbmj]> select length(trim('   fox  '));
++--------------------------+
+| length(trim('   fox  ')) |
++--------------------------+
+|                        3 |
++--------------------------+
+1 row in set (0.000 sec)
+
+--------------------------------------------------------
+
+1.set @x='    sun   day  ';
+
+MariaDB [dbmj]> set @x='    sun   day  ';
+Query OK, 0 rows affected (0.000 sec)
+
+2.select @x, length(@x);
+
+MariaDB [dbmj]> select @x, length(@x);
++-----------------+------------+
+| @x              | length(@x) |
++-----------------+------------+
+|     sun   day   |         15 |
++-----------------+------------+
+1 row in set (0.000 sec)
+
+
+3.set @y=ltrim(@x);
+
+MariaDB [dbmj]> set @y=ltrim(@x);
+Query OK, 0 rows affected (0.014 sec)
+
+
+4.select @y,length(@y);
+
+MariaDB [dbmj]> select @y,length(@y);
++-------------+------------+
+| @y          | length(@y) |
++-------------+------------+
+| sun   day   |         11 |
++-------------+------------+
+1 row in set (0.001 sec)
+
+
+5.select @z=rtrim(@x);
+
+MariaDB [dbmj]> select @z=rtrim(@x);
++--------------+
+| @z=rtrim(@x) |
++--------------+
+|            1 |
++--------------+
+1 row in set (0.016 sec)
+
+6.select @z,length(@z);
+
+MariaDB [dbmj]> select @z,length(@z);
++---------------+------------+
+| @z            | length(@z) |
++---------------+------------+
+|     sun   day |         13 |
++---------------+------------+
+1 row in set (0.000 sec)
+
+
+7.set @i=trim(@x);
+
+MariaDB [dbmj]> set @i=trim(@x);
+Query OK, 0 rows affected (0.000 sec)
+
+
+8.select @i,length(@i);
+
+MariaDB [dbmj]> select @i,length(@i);
++-----------+------------+
+| @i        | length(@i) |
++-----------+------------+
+| sun   day |          9 |
++-----------+------------+
+1 row in set (0.001 sec)
+
+-------------------------------------------------
+
+1.select 10/3;
+
+MariaDB [dbmj]> select 10/3;
++--------+
+| 10/3   |
++--------+
+| 3.3333 |
++--------+
+1 row in set (0.000 sec)
+
+
+2.select cast(10/3 as int);
+
+MariaDB [dbmj]> select cast(10/3 as int);
++-------------------+
+| cast(10/3 as int) |
++-------------------+
+|                 3 |
++-------------------+
+1 row in set (0.013 sec)
+
+3.select convert(10/3, int);
+
+MariaDB [dbmj]> select convert(10/3, int);
++--------------------+
+| convert(10/3, int) |
++--------------------+
+|                  3 |
++--------------------+
+1 row in set (0.000 sec)
+
+
+4.select cast(10/3 as decimal(5,2));
+
+MariaDB [dbmj]> select cast(10/3 as decimal(5,2));
++----------------------------+
+| cast(10/3 as decimal(5,2)) |
++----------------------------+
+|                       3.33 |
++----------------------------+
+1 row in set (0.012 sec)
+
+
+5.select convert(10/3,decimal(5,2));
+
+MariaDB [dbmj]> select convert(10/3,decimal(5,2));
++----------------------------+
+| convert(10/3,decimal(5,2)) |
++----------------------------+
+|                       3.33 |
++----------------------------+
+1 row in set (0.000 sec)
+-------------------------------------------------------------
+
+1.select 10/3; 
+
+MariaDB [dbmj]> select 10/3;
++--------+
+| 10/3   |
++--------+
+| 3.3333 |
++--------+
+1 row in set (0.000 sec)
+
+2.select format(10/3,0);
+
+MariaDB [dbmj]> select format(10/3,0);
++----------------+
+| format(10/3,0) |
++----------------+
+| 3              |
++----------------+
+1 row in set (0.001 sec)
+
+3.select format(10/3,2);
+
+MariaDB [dbmj]> select format(10/3,2);
++----------------+
+| format(10/3,2) |
++----------------+
+| 3.33           |
++----------------+
+1 row in set (0.000 sec)
+
+4.select format(10/10,2);
+
+MariaDB [dbmj]> select format(10/10,2);
++-----------------+
+| format(10/10,2) |
++-----------------+
+| 1.00            |
++-----------------+
+1 row in set (0.001 sec)
+
+
+5.select 9/5;
+
+MariaDB [dbmj]> select 9/5;
++--------+
+| 9/5    |
++--------+
+| 1.8000 |
++--------+
+1 row in set (0.001 sec)
+
+6.select format(9/5,0);
+
+MariaDB [dbmj]> select format(9/5,0);
++---------------+
+| format(9/5,0) |
++---------------+
+| 2             |
++---------------+
+1 row in set (0.000 sec)
+
+7.select format(9/5,1);
+
+MariaDB [dbmj]> select format(9/5,1);
++---------------+
+| format(9/5,1) |
++---------------+
+| 1.8           |
++---------------+
+1 row in set (0.000 sec)
+
+8.select format(9/5,2);
+
+MariaDB [dbmj]> select format(9/5,2);
++---------------+
+| format(9/5,2) |
++---------------+
+| 1.80          |
++---------------+
+1 row in set (0.000 sec)
+
+9.select format(9/5,'00.00');
+
+MariaDB [dbmj]> select format(9/5,'00.00');
++---------------------+
+| format(9/5,'00.00') |
++---------------------+
+| 2                   |
++---------------------+
+1 row in set, 2 warnings (0.001 sec)
+
+10.select format(9/5,'99.99');
+
+MariaDB [dbmj]> select format(9/5,'99.99');
++------------------------------------------+
+| format(9/5,'99.99')                      |
++------------------------------------------+
+| 1.80000000000000000000000000000000000000 |
++------------------------------------------+
+1 row in set, 2 warnings (0.000 sec)
+
+11.select format(9/5,'00.00');
+
+MariaDB [dbmj]> select format(9/5,'00.00');
++---------------------+
+| format(9/5,'00.00') |
++---------------------+
+| 2                   |
++---------------------+
+1 row in set, 2 warnings (0.000 sec)
+
+12.show warnings;
+
+MariaDB [dbmj]> show warnings;
++---------+------+--------------------------------------------+
+| Level   | Code | Message                                    |
++---------+------+--------------------------------------------+
+| Warning | 1292 | Truncated incorrect INTEGER value: '00.00' |
+| Warning | 1292 | Truncated incorrect INTEGER value: '00.00' |
++---------+------+--------------------------------------------+
+2 rows in set (0.000 sec)
+
+13.select format(9/5,'99.99');
+
+MariaDB [dbmj]> select format(9/5,'99.99');
++------------------------------------------+
+| format(9/5,'99.99')                      |
++------------------------------------------+
+| 1.80000000000000000000000000000000000000 |
++------------------------------------------+
+1 row in set, 2 warnings (0.000 sec)
+
+14.show warnings;
+
+MariaDB [dbmj]> show warnings;
++---------+------+--------------------------------------------+
+| Level   | Code | Message                                    |
++---------+------+--------------------------------------------+
+| Warning | 1292 | Truncated incorrect INTEGER value: '99.99' |
+| Warning | 1292 | Truncated incorrect INTEGER value: '99.99' |
++---------+------+--------------------------------------------+
+2 rows in set (0.000 sec)
+
+15.select format(9/5,'99.99',2);
+MariaDB [dbmj]> select format(9/5,'99.99',2);
++------------------------------------------+
+| format(9/5,'99.99',2)                    |
++------------------------------------------+
+| 1.80000000000000000000000000000000000000 |
++------------------------------------------+
+1 row in set, 3 warnings (0.012 sec)
+
+16.show warnings;
+
+MariaDB [dbmj]> show warnings;
++---------+------+--------------------------------------------+
+| Level   | Code | Message                                    |
++---------+------+--------------------------------------------+
+| Warning | 1292 | Truncated incorrect INTEGER value: '99.99' |
+| Warning | 1649 | Unknown locale: '2'                        |
+| Warning | 1292 | Truncated incorrect INTEGER value: '99.99' |
++---------+------+--------------------------------------------+
+3 rows in set (0.000 sec)
+
+17.select format(9/5,'##.##');
+
+MariaDB [dbmj]> select format(9/5,'##.##');
++---------------------+
+| format(9/5,'##.##') |
++---------------------+
+| 2                   |
++---------------------+
+1 row in set, 2 warnings (0.002 sec)
+
+18.show warnings;
+
+MariaDB [dbmj]> show warnings;
++---------+------+--------------------------------------------+
+| Level   | Code | Message                                    |
++---------+------+--------------------------------------------+
+| Warning | 1292 | Truncated incorrect INTEGER value: '##.##' |
+| Warning | 1292 | Truncated incorrect INTEGER value: '##.##' |
++---------+------+--------------------------------------------+
+2 rows in set (0.001 sec)
+
+19.select format(9/5,'##.##',2);
+
+MariaDB [dbmj]> select format(9/5,'##.##',2);
++-----------------------+
+| format(9/5,'##.##',2) |
++-----------------------+
+| 2                     |
++-----------------------+
+1 row in set, 3 warnings (0.001 sec)
+
+
+20.show warnings;
+
+MariaDB [dbmj]> show warnings;
++---------+------+--------------------------------------------+
+| Level   | Code | Message                                    |
++---------+------+--------------------------------------------+
+| Warning | 1292 | Truncated incorrect INTEGER value: '##.##' |
+| Warning | 1649 | Unknown locale: '2'                        |
+| Warning | 1292 | Truncated incorrect INTEGER value: '##.##' |
++---------+------+--------------------------------------------+
+3 rows in set (0.001 sec)
+
+---------------------------------------------------------------------
+
+1.select @i;
+
+MariaDB [dbmj]> select @i;
++------+
+| @i   |
++------+
+| NULL |
++------+
+1 row in set (0.000 sec)
+
+2.select @j; 
+
+MariaDB [dbmj]> select @j;
++------+
+| @j   |
++------+
+| NULL |
++------+
+1 row in set (0.001 sec)
+
+3.select 5 into @i;
+
+MariaDB [dbmj]> select 5 into @i;
+Query OK, 1 row affected (0.012 sec)
+
+4.set @j=9;
+
+MariaDB [dbmj]> set @j=9;
+Query OK, 0 rows affected (0.000 sec)
+
+5.select @i;
+
+MariaDB [dbmj]> select @i;
++------+
+| @i   |
++------+
+|    5 |
++------+
+1 row in set (0.016 sec)
+
+6.select @j;
+
+MariaDB [dbmj]> select @j;
++------+
+| @j   |
++------+
+|    9 |
++------+
+1 row in set (0.000 sec)
+
+7.select @i, @j;
+
+MariaDB [dbmj]> select @i, @j;
++------+------+
+| @i   | @j   |
++------+------+
+|    5 |    9 |
++------+------+
+1 row in set (0.000 sec)
+
+8.select @i+@j;
+
+MariaDB [dbmj]> select @i+@j;
++-------+
+| @i+@j |
++-------+
+|    14 |
++-------+
+1 row in set (0.000 sec)
+
+
+9.set @k=@i*@j;
+
+MariaDB [dbmj]> set @k=@i*@j;
+Query OK, 0 rows affected (0.000 sec)
+
+
+10.select @k;
+
+MariaDB [dbmj]> select @k;
++------+
+| @k   |
++------+
+|   45 |
++------+
+1 row in set (0.000 sec)
+
+11.select @j/@i into @x;
+
+MariaDB [dbmj]> select @j/@i into @x;
+Query OK, 1 row affected (0.000 sec)
+
+12.select @x;
+
+MariaDB [dbmj]> select @x;
++-------------+
+| @x          |
++-------------+
+| 1.800000000 |
++-------------+
+1 row in set (0.000 sec)
+
+-----------------------------------------------------------------
+
+1.set @cwd='FoxBox';
+
+MariaDB [dbmj]> set @cwd='FoxBox';
+Query OK, 0 rows affected (0.000 sec)
+
+2.set @pd='Sunday is a first day of week';
+
+MariaDB [dbmj]> set @pd='Sunday is a first day of week';
+Query OK, 0 rows affected (0.000 sec)
+
+
+3.set @ae=aes_encrypt(@pd,@cwd);
+
+MariaDB [dbmj]> set @ae=aes_encrypt(@pd,@cwd);
+Query OK, 0 rows affected (0.015 sec)
+
+4.set @dd=@dd=des_decrypt(@de,@cwd);
+
+MariaDB [dbmj]> set @dd=@dd=des_decrypt(@de,@cwd);
+Query OK, 0 rows affected, 1 warning (0.000 sec)
+
+5.select @pd,@de,@dd;
+
+MariaDB [dbmj]> select @pd,@de,@dd;
++-------------------------------+------+------+
+| @pd                           | @de  | @dd  |
++-------------------------------+------+------+
+| Sunday is a first day of week | NULL | NULL |
++-------------------------------+------+------+
+1 row in set (0.000 sec)
+
+--------------------------------------------------------------------
+
+1.set @cwd='BoxFox';
+
+MariaDB [dbmj]> set @cwd='BoxFox';
+Query OK, 0 rows affected (0.001 sec)
+
+2.set @pd='Monday is a second day of week';
+
+MariaDB [dbmj]> set @pd='Monday is a second day of week';
+Query OK, 0 rows affected (0.001 sec)
+
+3.set @de=des_encrypt(@pd,@cwd);
+
+MariaDB [dbmj]> set @de=des_encrypt(@pd,@cwd);
+Query OK, 0 rows affected, 1 warning (0.015 sec)
+
+4.set @dd=des_decrypt(@de,@cwd);
+
+MariaDB [dbmj]> set @dd=des_decrypt(@de,@cwd);
+Query OK, 0 rows affected, 1 warning (0.001 sec)
+
+5.select @pd,@de,@dd;
+MariaDB [dbmj]> select @pd,@de,@dd;
++--------------------------------+-----------------------------------+--------------------------------+
+| @pd                            | @de                               | @dd                            |
++--------------------------------+-----------------------------------+--------------------------------+
+| Monday is a second day of week |   ٬  d(  A% [נ}   PM ^k )3                 | Monday is a second day of week |
++--------------------------------+-----------------------------------+--------------------------------+
+1 row in set (0.001 sec)
+
+--------------------------------------------------------------------------
+
+1.set @cwd='FoxBox';
+
+MariaDB [dbmj]> set @cwd='FoxBox';
+Query OK, 0 rows affected (0.000 sec)
+
+2.set @pd='Tuesday is a third day of week';
+
+MariaDB [dbmj]> set @pd='Tuesday is a third day of week';
+Query OK, 0 rows affected (0.000 sec)
+
+3.set @ec=encode(@pd,@cwd);
+
+MariaDB [dbmj]> set @ec=encode(@pd,@cwd);
+Query OK, 0 rows affected (0.012 sec)
+
+4.set @dc=decode(@ec,@cwd);
+
+MariaDB [dbmj]> set @dc=decode(@ec,@cwd);
+Query OK, 0 rows affected (0.001 sec)
+
+5.select @pd, @ec, @dc;
+
+MariaDB [dbmj]> select @pd, @ec, @dc;
++--------------------------------+--------------------------------+--------------------------------+
+| @pd                            | @ec                            | @dc                            |
++--------------------------------+--------------------------------+--------------------------------+
+| Tuesday is a third day of week | D [  .  @ ߞDc VePx чp "0 >             | Tuesday is a third day of week |
++--------------------------------+--------------------------------+--------------------------------+
+1 row in set (0.000 sec)
+
+---------------------------------------------------------------------------------
+
+1.set @pd='Wednesday is a fourth day of week';
+
+MariaDB [dbmj]> set @pd='Wednesday is a fourth day of week';
+Query OK, 0 rows affected (0.000 sec)
+
+2.set @cd=compress(@pd);
+
+MariaDB [dbmj]> set @cd=compress(@pd);
+Query OK, 0 rows affected (0.015 sec)
+
+3.set @ud=uncompress(@cd);
+
+MariaDB [dbmj]> set @ud=uncompress(@cd);
+Query OK, 0 rows affected (0.012 sec)
+
+4.select @pd, @pd,@cd,@ud;
+
+MariaDB [dbmj]> select @pd, @pd,@cd,@ud;
++-----------------------------------+-----------------------------------+--------------------------------------------+-----------------------------------+
+| @pd                               | @pd                               | @cd                                        | @ud                               |
++-----------------------------------+-----------------------------------+--------------------------------------------+-----------------------------------+
+| Wednesday is a fourth day of week | Wednesday is a fourth day of week | !   x 
+OM K-NI T ,VHTH /-* P     SS  f
+               | Wednesday is a fourth day of week |
++-----------------------------------+-----------------------------------+--------------------------------------------+-----------------------------------+
+1 row in set (0.000 sec)
+
+---------------------------------------------------------------------------------
+
+1.set @pd='Hot drink category is coffee';
+
+MariaDB [dbmj]> set @pd='Hot drink category is coffee';
+Query OK, 0 rows affected (0.000 sec)
+
+2.set @cd=compress(@pd);
+
+MariaDB [dbmj]> set @cd=compress(@pd);
+Query OK, 0 rows affected (0.000 sec)
+
+3.set @ed=encode(@cd,'first.password');
+
+MariaDB [dbmj]> set @ed=encode(@cd,'first.password');
+Query OK, 0 rows affected (0.000 sec)
+
+4.set @ae=aes_encrypt(@ed,'second.password');
+
+MariaDB [dbmj]> set @ae=aes_encrypt(@ed,'second.password');
+Query OK, 0 rows affected (0.000 sec)
+
+5.set @de=des_encrypt(@ae,'third.password');
+
+MariaDB [dbmj]> set @de=des_encrypt(@ae,'third.password');
+Query OK, 0 rows affected, 1 warning (0.000 sec)
+
+6.set @dd=des_decrypt(@de,'third.password');
+
+MariaDB [dbmj]> set @dd=des_decrypt(@de,'third.password');
+Query OK, 0 rows affected, 1 warning (0.001 sec)
+
+7.set @ad=aes_decrypt(@ad,'second.password');
+
+MariaDB [dbmj]>
+MariaDB [dbmj]> set @ad=aes_decrypt(@ad,'second.password');
+Query OK, 0 rows affected (0.001 sec)
+
+8.set @dd=decode(@ad,'first.password');
+
+MariaDB [dbmj]> set @dd=decode(@ad,'first.password');
+Query OK, 0 rows affected (0.001 sec)
+
+9.set @ud=uncompress(@dd);
+
+MariaDB [dbmj]> set @ud=uncompress(@dd);
+Query OK, 0 rows affected (0.001 sec)
+
+10.select @pd, @de, @ud, @pd=@ud;
+
+MariaDB [dbmj]> select @pd, @de, @ud, @pd=@ud;
++------------------------------+-----------------------------------------------------------+------+---------+
+| @pd                          | @de                                                       | @ud  | @pd=@ud |
++------------------------------+-----------------------------------------------------------+------+---------+
+| Hot drink category is coffee |      }   ac      # pF      » F9k uk "   *PN u S                                    | NULL |    NULL |
++------------------------------+-----------------------------------------------------------+------+---------+
+1 row in set (0.000 sec)
+
+---------------------------------------------------------------------------------
+
+1.show tables;
+
+MariaDB [dbmj]> show tables;
+Empty set (0.001 sec)
+
+2.drop table if exists tbl1;
+
+MariaDB [dbmj]> drop table if exists tbl1;
+Query OK, 0 rows affected, 1 warning (0.055 sec)
+
+3.show warnings;
+
+MariaDB [dbmj]> show warnings;
++-------+------+---------------------------+
+| Level | Code | Message                   |
++-------+------+---------------------------+
+| Note  | 1051 | Unknown table 'dbmj.tbl1' |
++-------+------+---------------------------+
+1 row in set (0.000 sec)
+
+4.create table if not exists tbl1 
+   
+  (
+    rno int primary key auto_increment,
+    age int
+   ) auto_increment=1001;
+
+MariaDB [dbmj]> create table if not exists tbl1
+    ->
+    ->   (
+    ->     rno int primary key auto_increment,
+    ->     age int
+    ->    ) auto_increment=1001;
+Query OK, 0 rows affected (0.023 sec)
+
+5.desc tbl1;
+
+MariaDB [dbmj]> desc tbl1;
++-------+---------+------+-----+---------+----------------+
+| Field | Type    | Null | Key | Default | Extra          |
++-------+---------+------+-----+---------+----------------+
+| rno   | int(11) | NO   | PRI | NULL    | auto_increment |
+| age   | int(11) | YES  |     | NULL    |                |
++-------+---------+------+-----+---------+----------------+
+2 rows in set (0.030 sec)
+
+6.select * from tbl1;
+
+MariaDB [dbmj]> select * from tbl1;
+Empty set (0.013 sec)
+
+7.select count(*) from tbl1;
+
+MariaDB [dbmj]> select count(*) from tbl1;
++----------+
+| count(*) |
++----------+
+|        0 |
++----------+
+1 row in set (0.000 sec)
+
+8.insert into tbl1(age) values(5),(3),(1),(2),(4);
+
+MariaDB [dbmj]> insert into tbl1(age) values(5),(3),(1),(2),(4);
+Query OK, 5 rows affected (0.014 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+9.select * from tbl1;
+
+MariaDB [dbmj]> select * from tbl1;
++------+------+
+| rno  | age  |
++------+------+
+| 1001 |    5 |
+| 1002 |    3 |
+| 1003 |    1 |
+| 1004 |    2 |
+| 1005 |    4 |
++------+------+
+5 rows in set (0.001 sec)
+
+10.select count(*) from tbl1;
+
+MariaDB [dbmj]> select count(*) from tbl1;
++----------+
+| count(*) |
++----------+
+|        5 |
++----------+
+1 row in set (0.000 sec)
+
+11.truncate table tbl1;
+
+MariaDB [dbmj]> truncate table tbl1;
+Query OK, 0 rows affected (0.001 sec)
+
+12.select * from tbl1;
+
+MariaDB [dbmj]> select * from tbl1;
+Empty set (0.004 sec)
+
+13.select count(*) from tbl1;
+
+MariaDB [dbmj]> select count(*) from tbl1;
++----------+
+| count(*) |
++----------+
+|        0 |
++----------+
+1 row in set (0.001 sec)
+
+14.insert into tbl1(age) values(5),(3),(1),(2),(4);
+
+MariaDB [dbmj]> insert into tbl1(age) values(5),(3),(1),(2),(4);
+Query OK, 5 rows affected (0.001 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+15.select * from tbl1;
+
+MariaDB [dbmj]> select * from tbl1;
++-----+------+
+| rno | age  |
++-----+------+
+|   1 |    5 |
+|   2 |    3 |
+|   3 |    1 |
+|   4 |    2 |
+|   5 |    4 |
++-----+------+
+5 rows in set (0.000 sec)
+
+16.select count(*) from tbl1;
+
+MariaDB [dbmj]> select count(*) from tbl1;
++----------+
+| count(*) |
++----------+
+|        5 |
++----------+
+1 row in set (0.000 sec)
+
+17.truncate table tbl1;
+
+MariaDB [dbmj]> truncate table tbl1;
+Query OK, 0 rows affected (0.004 sec)
+
+18.select * from tbl1;
+
+MariaDB [dbmj]> select * from tbl1;
+Empty set (0.001 sec)
+
+19.select count(*) from tbl1;
+
+MariaDB [dbmj]> select count(*) from tbl1;
++----------+
+| count(*) |
++----------+
+|        0 |
++----------+
+1 row in set (0.000 sec)
+
+20.alter table tbl1 auto_increment=1001;
+
+MariaDB [dbmj]> alter table tbl1 auto_increment=1001;
+Query OK, 0 rows affected (0.027 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+21.select * from tbl1;
+
+MariaDB [dbmj]> select * from tbl1;
+Empty set (0.001 sec)
+
+22.select count(*) from tbl1;
+
+MariaDB [dbmj]> select count(*) from tbl1;
++----------+
+| count(*) |
++----------+
+|        0 |
++----------+
+1 row in set (0.000 sec)
+
+23.insert into tbl1(age) values(5),(3),(1),(2),(4); 
+
+MariaDB [dbmj]> insert into tbl1(age) values(5),(3),(1),(2),(4);
+Query OK, 5 rows affected (0.001 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+24.select * from tbl1;
+
+MariaDB [dbmj]> select * from tbl1;
++------+------+
+| rno  | age  |
++------+------+
+| 1001 |    5 |
+| 1002 |    3 |
+| 1003 |    1 |
+| 1004 |    2 |
+| 1005 |    4 |
++------+------+
+5 rows in set (0.001 sec)
+
+25.select count(*) from tbl1;
+
+MariaDB [dbmj]> select count(*) from tbl1;
++----------+
+| count(*) |
++----------+
+|        5 |
++----------+
+1 row in set (0.001 sec)
+
+
+
+
